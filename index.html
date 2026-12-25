@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kun10 English</title>
+<meta name="claude:search" content="Ingliz tili so‘z yodlash ilovasi: 1–3–7–30 oraliq takrorlash, 5 bosqichli mashq, suhbat mashqi, jonli dars va podkast. O‘zbek tilidagi interfeys.">
+<style>
+:root{color-scheme:light;--bg:#f1f5f9;--card:#fff;--soft:#f8fafc;--text:#0f172a;--muted:#64748b;--pri:#2563eb;--psoft:#eff6ff;--ptext:#1d4ed8;--ok:#047857;--oksoft:#ecfdf5;--warn:#b45309;--wsoft:#fffbeb;--bad:#b91c1c;--bsoft:#fef2f2;--line:#e2e8f0}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0b1220;--card:#131c2e;--soft:#1a2438;--text:#e2e8f0;--muted:#94a3b8;--psoft:#1e2f55;--ptext:#93c5fd;--ok:#6ee7b7;--oksoft:#10352b;--warn:#fcd34d;--wsoft:#3a2e12;--bad:#fca5a5;--bsoft:#3f1d22;--line:#2b3750}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0b1220;--card:#131c2e;--soft:#1a2438;--text:#e2e8f0;--muted:#94a3b8;--psoft:#1e2f55;--ptext:#93c5fd;--ok:#6ee7b7;--oksoft:#10352b;--warn:#fcd34d;--wsoft:#3a2e12;--bad:#fca5a5;--bsoft:#3f1d22;--line:#2b3750}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;padding-bottom:48px}
+header{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;padding:14px 16px}
+.wrap,header>div,nav,main{max-width:960px;margin:0 auto}
+header>div,.between{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+h1{font-size:1.25rem}h2{font-size:1.05rem}header p{font-size:.78rem}
+nav{display:flex;gap:8px;overflow-x:auto;padding:12px}
+main{padding:0 12px}
+.section{display:none;flex-direction:column;gap:14px}.section.active{display:flex}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.butler{background:var(--wsoft)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.muted{color:var(--muted);font-size:.86rem}
+button{font:inherit;font-size:.86rem;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:10px;padding:8px 12px;cursor:pointer}
+button.pri,nav button.active{background:var(--pri);color:#fff;border-color:var(--pri)}
+nav button{flex:none}
+input,select,textarea{font:inherit;width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text)}
+select{width:auto;max-width:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:10px}
+.box{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:8px}
+.num{font-size:1.5rem;font-weight:800;color:var(--ptext)}
+.badge,.chip,.pill{display:inline-block;border-radius:99px;padding:2px 9px;font-size:.75rem;font-weight:700;background:var(--psoft);color:var(--ptext)}
+.ok,button.ok{background:var(--oksoft);color:var(--ok)}
+.warn{background:var(--wsoft);color:var(--warn)}
+.bad,button.bad{background:var(--bsoft);color:var(--bad)}
+.track{height:12px;background:var(--line);border-radius:99px;overflow:hidden;margin:10px 0}
+#fill{height:100%;width:0;background:var(--pri)}
+.flash{text-align:center}.big{font-size:1.6rem;font-weight:800;margin:12px 0}
+.pill.active{background:var(--pri);color:#fff}
+#chatBox{height:300px;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:85%;padding:9px 12px;border-radius:13px;white-space:pre-wrap;background:var(--card);border:1px solid var(--line);align-self:flex-start}
+.msg.user{align-self:flex-end;background:var(--pri);color:#fff}
+.speaking{border-color:var(--pri);background:var(--psoft)}
+#toast{position:fixed;bottom:0;margin:0 12px calc(16px + env(safe-area-inset-bottom,0px));background:#0f172a;color:#fff;padding:10px 16px;border-radius:14px;font-size:.85rem;opacity:0;pointer-events:none;z-index:9}
+#toast.show{opacity:1}
+</style>
+</head>
+<body>
+<header><div>
+ <div><h1>Kun10 English</h1><p>1–3–7–30 takrorlash, 5 bosqichli mashq, suhbat va jonli dars</p></div>
+ <div><span id="hdrTimer"></span> <button id="timerBtn" onclick="toggleTimer()">Boshlash</button></div>
+</div></header>
+<nav>
+ <button data-tab="home" class="active">🏠 Bosh sahifa</button><button data-tab="vocab">📚 Lug‘atim</button><button data-tab="practice">🧠 Mashq</button><button data-tab="chat">💬 Suhbatxona</button><button data-tab="live">🎥 Dars & Podkast</button>
+</nav>
+<main>
+<section id="tab-home" class="section active">
+ <div class="card butler"><b>🎩 Xizmatkor eslatmasi</b><p id="butler"></p><div class="row"><button class="pri" onclick="startDue()">Takrorlashni boshlash</button><button onclick="nextDay()">+1 kun (sinov)</button></div></div>
+ <div class="card"><div class="between"><h2>Bugungi 10 daqiqalik maqsad</h2><span class="badge" id="dayLabel"></span></div><p class="muted">Atigi 10 daqiqadan boshlang, qiziqish oshgach o‘zi ko‘payadi.</p><div class="track"><div id="fill"></div></div><p class="muted" id="progress"></p></div>
+ <div class="card"><h2>1–3–7–30 takrorlash jadvali</h2><p class="muted">Keyingi muddat oxirgi takrorlangan kundan hisoblanadi.</p><div class="grid" id="stageGrid"></div></div>
+ <div class="card"><h2>Tezkor amallar</h2><div class="row"><button onclick="switchTab('vocab')">+ So‘z qo‘shish</button><button onclick="switchTab('chat')">5 ta so‘z bilan suhbat</button><button onclick="switchTab('live')">15 soniyalik dars</button><button id="resetBtn" onclick="resetData(this)">Ma’lumotlarni tiklash</button></div></div>
+</section>
+
+<section id="tab-vocab" class="section">
+ <div class="card"><h2>Mavzu bo‘yicha so‘z qo‘shish</h2><p class="muted">Tavsiya: 1 mavzuda ko‘pi bilan 10 ta so‘z.</p>
+  <div class="grid"><input id="inEn" placeholder="Inglizcha: reluctant"><input id="inUz" placeholder="Tarjima: ikkilanayotgan"><input id="inTopic" list="topics" placeholder="Mavzu"><datalist id="topics"></datalist></div>
+  <div class="row"><input id="inCtx" placeholder="Kontekst gap"><input id="inNuance" placeholder="Nozik farq / izoh (ixtiyoriy)"><button class="pri" onclick="addWord()">Lug‘atga qo‘shish</button></div></div>
+ <div class="card"><h2>Lug‘at ro‘yxati (<span id="count"></span>)</h2><div class="row"><select id="fTopic" onchange="renderVocab()"></select><select id="fStage" onchange="renderVocab()"></select></div><div id="wordList"></div></div>
+</section>
+
+<section id="tab-practice" class="section">
+ <div class="card"><h2>5 bosqichli so‘z mashqi</h2><div class="row"><select id="pTopic"></select><button class="pri" onclick="startSelected()">Mashqni boshlash</button></div>
+  <div class="row" id="pills"></div><div id="area" class="box flash"><p class="muted">Mavzuni tanlab, “Mashqni boshlash” tugmasini bosing.</p></div></div>
+</section>
+
+<section id="tab-chat" class="section">
+ <div class="card"><h2>Suhbatxona (UZ + EN)</h2><div class="row"><select id="chatTopic" onchange="greet()"><option>Kundalik hayot</option><option>O‘qish va maqsad</option><option>Sport va futbol</option><option>Filmlar</option><option>Sayohat</option></select><button onclick="copyPrompt()">📋 Claude promptini nusxalash</button></div>
+  <textarea id="promptBox" rows="6" hidden></textarea>
+  <p class="muted">Qiynalsangiz, o‘zbekcha so‘rang (masalan: “nonushta nima edi?”).</p>
+  <div class="row" id="chips"></div><div class="row"><button onclick="newChatWords()">↻ Boshqa 5 ta so‘z</button><span class="muted" id="score"></span></div>
+  <div class="box" id="chatBox"></div>
+  <div class="row"><input id="chatInput" placeholder="Gap yozing yoki savol bering..." onkeydown="if(event.key==='Enter')sendChat()"><button onclick="listen('chatInput')">🎤</button><button class="pri" onclick="sendChat()">Yuborish</button></div></div>
+</section>
+
+<section id="tab-live" class="section">
+ <div class="card"><div class="between"><h2>Jonli dars (15 soniya javob)</h2><span class="badge warn" id="liveBadge"></span></div>
+  <div class="big" id="qEn"></div><div class="muted" id="qUz"></div>
+  <div class="row"><button onclick="speak(LIVE[li][0])">🔊 Eshitish</button><button class="pri" onclick="countdown()">⏱ 15 soniya</button><button onclick="listen('liveAnswer')">🎤 Ovoz bilan</button><button onclick="li=(li+1)%LIVE.length;renderLive()">Keyingi savol</button></div>
+  <div class="row"><textarea id="liveAnswer" rows="2" placeholder="Javobingiz..."></textarea></div>
+  <div class="box ok" id="sample" hidden></div><div class="row"><button onclick="$('sample').hidden=false">Namuna javob</button><button onclick="speak(LIVE[li][2])">🔊 Namunani eshitish</button></div></div>
+ <div class="card"><h2>🎧 Mikro-podkast</h2><div class="row"><select id="podSelect" onchange="stopSpeech();renderPod()"><option value="0">Beginner: Morning Routine</option><option value="1">Elementary: Leave vs Abandon</option></select><select id="podSpeed"><option value="0.8">0.8x</option><option value="1" selected>1.0x</option><option value="1.2">1.2x</option></select></div>
+  <div class="row"><button class="pri" onclick="playFullPodcast()">▶ Barchasini eshitish</button><button onclick="stopSpeech()">⏹ To‘xtatish</button><button onclick="showUz=!showUz;renderPod()">Tarjima</button></div><div id="pod"></div></div>
+</section>
+</main>
+<div id="toast"></div>
+<script>
+const KEY="kun10_english_v1",GOAL=600;
+// GAP[step]: oxirgi takrorlashdan keyin necha kun o‘tishi kerak
+const GAP=[0,1,3,7,30],NAMES=["Yangi","1 kunlik","3 kunlik","7 kunlik","30 kunlik","Mustahkamlangan"];
+const K="Kundalik hayot",V="Videodagi misollar";
+const SEED=[
+["breakfast","nonushta","I usually have eggs and bread for breakfast.","'for breakfast' birikmasi bilan keladi.",K],
+["schedule","kun tartibi, jadval","My daily schedule is very busy today.","Kunlik reja yoki dars jadvali.",K],
+["habit","odat","Studying ten minutes every day is a good habit.","Doim takrorlanadigan harakat.",K],
+["mistake","xato","Don't be afraid to make a mistake when speaking.","'make a mistake' fe'li bilan birga ishlatiladi.",K],
+["advice","maslahat","My teacher gave me useful advice yesterday.","Sanalmaydigan ot: 'an advice' emas, 'some advice'.",K],
+["improve","yaxshilash, rivojlantirish","I want to improve my English speaking skills.","Ko‘nikmani bosqichma-bosqich oshirish.",K],
+["borrow","vaqtincha olib turish","Could I borrow your notebook for an hour?","Kimdandir olish; berish esa 'lend'.",K],
+["early","erta, barvaqt","I must wake up early tomorrow morning.","Zid ma’nosi: 'late' (kech).",K],
+["remember","eslab qolish, eslash","Please remember to review these words tonight.","Unutmaslik; zid ma’nosi 'forget'.",K],
+["confident","o‘ziga ishongan","I feel more confident when I practice every day.","'feel confident' shaklida ko‘p keladi.",K],
+["reluctant","ikkilanayotgan, istamayotgan","I was reluctant to tell him the truth.","'to be reluctant to do something' birikmasi.",V],
+["leave","ketish, tark etish","I usually leave home at eight o'clock.","Oddiy chiqib ketish (qaytib kelish bilan).",V],
+["abandon","butunlay tashlab ketish, voz kechish","Never abandon your dreams even when it is hard.","'leave'dan keskinroq: qaytmaslik / voz kechish.",V],
+["carrot","sabzi","My mother puts a fresh carrot into the soup.","Eslayotganda miyaga 10 soniya bering!",V],
+["cucumber","bodring","I like a simple cucumber salad with dinner.","O‘zbekcha urg‘usi: kyu-kam-ber.",V],
+["peach","shaftoli","This sweet peach tastes very good.","Meva nomi; 'beach' (plyaj) bilan adashtirmang.",V],
+["repeat","takrorlash","We repeat new words after three and seven days.","Xotira neyron bog‘lanishini mustahkamlaydi.",V],
+["goal","maqsad","My main goal is to express my thoughts in English.","So‘z yodlash emas, fikrni ifodalash.",V],
+["enjoy","zavqlanish, rohatlanish","Try to enjoy the learning process every day.","Tilni zerikarli fan emas, san’atdek ko‘ring.",V],
+["progress","o‘sish, rivojlanish","Small daily steps bring big progress over time.","Doimiylik muhim.",V]];
+const LIVE=[
+["What do you usually have for breakfast?","Odatda nonushtaga nima yeysiz?","I usually have toast, two eggs, and hot tea for breakfast."],
+["What must a good student do every day?","Yaxshi talaba har kuni nima qilishi shart?","A good student must review notes regularly and sleep early."],
+["What movie did you watch recently? Did you enjoy it?","Yaqinda qaysi filmni ko‘rdingiz? Yoqdimi?","I watched a detective thriller last week, and I really enjoyed the story."],
+["How do you try to improve your English?","Ingliz tilingizni qanday rivojlantiryapsiz?","I practice for ten minutes every day and repeat words in sentences."],
+["Were you ever reluctant to ask someone for help?","Yordam so‘rashga ikkilangan paytingiz bo‘lganmi?","Yes, I was reluctant to ask my teacher at first, but she was very kind."]];
+const PODS=[[
+["Hello everyone! Today let's talk about a simple morning habit.","Hammaga salom! Bugun oddiy ertalabki odat haqida gaplashamiz."],
+["I usually wake up early and drink a glass of water.","Men odatda erta uyg‘onaman va bir stakan suv ichaman."],
+["Then I make toast and eggs for breakfast.","Keyin nonushtaga tost va tuxum tayyorlayman."],
+["While eating, I repeat ten English words on my phone.","Ovqatlanayotganda telefonimda 10 ta inglizcha so‘zni takrorlayman."],
+["It takes only ten minutes, and I enjoy my progress!","Bu atigi 10 daqiqa oladi va o‘sishimdan zavqlanaman!"]],[
+["Many learners think 'leave' and 'abandon' mean the same thing.","Ko‘pchilik 'leave' va 'abandon' bir xil ma’noda deb o‘ylaydi."],
+["If you say 'I leave home at eight', you will come back in the evening.","'I leave home at eight' desangiz, kechqurun qaytib kelasiz."],
+["But 'abandon' means leaving forever and never coming back.","Ammo 'abandon' butunlay tashlab ketish va qaytmaslik degani."],
+["For example, 'This old house was abandoned many years ago.'","Masalan: 'Bu eski uy ko‘p yillar oldin tashlab ketilgan.'"],
+["When you learn words in real situations, you feel their real meaning!","So‘zlarni real vaziyatda o‘rgansangiz, asl ma’nosini his qilasiz!"]]];
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const rxEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+const shuffle=a=>[...a].sort(()=>Math.random()-.5);
+const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const fresh=()=>({virtualDay:0,lastDateStr:today(),dailySeconds:0,streak:1,nextId:SEED.length+1,words:SEED.map(([en,uz,context,nuance,topic],i)=>({id:i+1,en,uz,context,nuance,topic,addedDay:0,intervalStep:0,lastReviewedDay:-1}))});
+let S=load(),timer,recall,liveT,toastT,P=null,showUz=true,li=0,targets=[],used=new Set(),podRun=0;
+
+function load(){
+ try{const s=JSON.parse(localStorage.getItem(KEY));if(!s||!s.words)return fresh();
+  const diff=Math.floor((new Date(today())-new Date(s.lastDateStr))/864e5);
+  if(diff>0){s.virtualDay+=diff;s.streak=diff===1?s.streak+1:1;s.dailySeconds=0;s.lastDateStr=today()}
+  return s}catch(e){return fresh()}
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function toast(m){$("toast").textContent=m;$("toast").className="show";clearTimeout(toastT);toastT=setTimeout(()=>$("toast").className="",2600)}
+function isDue(w){
+ if(w.intervalStep>=GAP.length)return false;
+ if(w.lastReviewedDay<0)return true;
+ return S.virtualDay-w.lastReviewedDay>=GAP[w.intervalStep];
+}
+const due=()=>S.words.filter(isDue);
+const byId=id=>S.words.find(w=>w.id===id);
+const chosen=()=>targets.map(byId).filter(Boolean);
+
+let voice=null,utter=null;
+function pickVoice(){
+ if(!window.speechSynthesis)return;
+ const v=speechSynthesis.getVoices();
+ const find=l=>{const m=v.filter(x=>x.lang.replace("_","-").toLowerCase()===l);return m.find(x=>x.localService)||m[0]};
+ voice=find("en-us")||find("en-gb")||null;
+}
+if(window.speechSynthesis){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function speak(text,rate=.95,done){
+ if(!window.speechSynthesis){toast("Ovozli o‘qish qo‘llab-quvvatlanmaydi.");return}
+ const run=++podRun;
+ speechSynthesis.cancel();speechSynthesis.resume();
+ if(!voice)pickVoice();
+ utter=new SpeechSynthesisUtterance(text);
+ if(voice)utter.voice=voice;
+ utter.lang=voice?voice.lang.replace("_","-"):"en-US";utter.rate=rate;
+ let finished=false;
+ const finish=()=>{if(finished||run!==podRun)return;finished=true;if(done)done()};
+ utter.onend=finish;
+ utter.onerror=e=>{if(run!==podRun||e.error==="canceled"||e.error==="interrupted")return;toast("Ovozda xatolik. Telefonning ovoz sozlamalarini tekshiring.");finish()};
+ speechSynthesis.speak(utter);
+}
+const say=id=>{const w=byId(id);if(w)speak(w.en)};
+function stopSpeech(){podRun++;window.speechSynthesis?.cancel();document.querySelectorAll(".speaking").forEach(e=>e.classList.remove("speaking"))}
+function listen(id){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){toast("Mikrofon bu brauzerda ishlamaydi.");return}
+ try{const r=new SR();r.lang="en-US";
+  r.onresult=e=>{$(id).value=($(id).value+" "+e.results[0][0].transcript).trim()};
+  r.onerror=()=>toast("Mikrofon ishlamadi. Yozib javob bering.");r.start();toast("Gapiring...")}catch(e){toast("Mikrofon ishlamadi.")}
+}
+
+function switchTab(n){
+ document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===n));
+ document.querySelectorAll(".section").forEach(s=>s.classList.toggle("active",s.id==="tab-"+n));
+ renderAll();
+}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+
+function renderTimer(){
+ const s=S.dailySeconds,pct=Math.min(100,Math.round(s/GOAL*100));
+ $("hdrTimer").textContent=`⏱ ${String(s/60|0).padStart(2,"0")}:${String(s%60).padStart(2,"0")} / 10:00`;
+ $("fill").style.width=pct+"%";
+ $("progress").textContent=s>=GOAL?"✅ Kunlik maqsad bajarildi!":`${pct}% bajarildi (${s/60|0} daqiqa)`;
+}
+function stopTimer(){clearInterval(timer);timer=null;$("timerBtn").textContent="Boshlash";save()}
+function toggleTimer(){
+ if(timer)return stopTimer();
+ $("timerBtn").textContent="Pauza";
+ timer=setInterval(()=>{S.dailySeconds++;if(S.dailySeconds%10===0)save();renderTimer();if(S.dailySeconds===GOAL)toast("Tabriklaymiz! 10 daqiqa bajarildi!")},1000);
+}
+function nextDay(){S.virtualDay++;S.streak++;S.dailySeconds=0;save();renderAll();toast(`${S.virtualDay+1}-kunga o‘tildi.`)}
+function resetData(b){
+ if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Ishonchingiz komilmi? Yana bosing";setTimeout(()=>{delete b.dataset.sure;b.textContent="Ma’lumotlarni tiklash"},4000);return}
+ stopTimer();S=fresh();P=null;save();$("area").innerHTML="Mashqni boshlang.";newChatWords();renderAll();toast("Ma’lumotlar tiklandi.");
+}
+
+function renderAll(){renderTimer();renderHome();renderVocab();renderPracticeTopics();renderChips()}
+function renderHome(){
+ const d=due();
+ $("dayLabel").textContent=`${S.virtualDay+1}-kun | Seriya: ${S.streak} 🔥`;
+ $("butler").textContent=d.length?`Janob, bugun ${d.length} ta so‘z sizni kutyapti.`:"Bugungi takrorlash tugadi. Yangi so‘z qo‘shing yoki suhbat qiling.";
+ $("stageGrid").innerHTML=NAMES.map((n,i)=>{const c=S.words.filter(w=>w.intervalStep===i).length,k=d.filter(w=>w.intervalStep===i).length;
+  return `<button class="${k?"warn":""}" onclick="$('fStage').value='${i}';switchTab('vocab')"><div class="num">${c}</div>${n}${k?`<br>${k} ta kerak`:""}</button>`}).join("");
+}
+function options(sel,list){const cur=sel.value;sel.innerHTML=list.map(([v,t])=>`<option value="${esc(v)}">${esc(t)}</option>`).join("");if(list.some(x=>x[0]===cur))sel.value=cur}
+const topics=()=>[...new Set(S.words.map(w=>w.topic))];
+options($("fStage"),[["all","Barcha bosqichlar"],["due","Bugun takrorlanadigan"],...NAMES.map((n,i)=>[String(i),n])]);
+function renderPracticeTopics(){options($("pTopic"),[["__due__",`Bugungi takrorlash (${due().length})`],["__all__","Aralash 5 ta so‘z"],...topics().map(t=>[t,"Mavzu: "+t])])}
+
+function renderVocab(){
+ options($("fTopic"),[["all","Barcha mavzular"],...topics().map(t=>[t,t])]);
+ $("topics").innerHTML=topics().map(t=>`<option value="${esc(t)}">`).join("");
+ const t=$("fTopic").value,s=$("fStage").value;
+ const list=S.words.filter(w=>(t==="all"||w.topic===t)&&(s==="all"||(s==="due"?isDue(w):String(w.intervalStep)===s)));
+ $("count").textContent=list.length;
+ $("wordList").innerHTML=list.map(w=>{
+  const next=w.intervalStep>=GAP.length?"":isDue(w)?"takrorlash!":`${w.lastReviewedDay+GAP[w.intervalStep]-S.virtualDay} kundan keyin`;
+  return `<div class="box"><b>${esc(w.en)}</b> — ${esc(w.uz)}<div class="muted"><i>“${esc(w.context)}”</i></div>${w.nuance?`<div class="muted">💡 ${esc(w.nuance)}</div>`:""}
+  <div class="row"><span class="badge ${isDue(w)?"warn":""}">${NAMES[w.intervalStep]} ${next}</span><span class="badge">${esc(w.topic)}</span><button onclick="say(${w.id})">🔊</button><button onclick="delWord(${w.id})">🗑</button></div></div>`}).join("")||`<p class="muted box">So‘z topilmadi.</p>`;
+}
+function addWord(){
+ const v=id=>$(id).value.trim(),en=v("inEn"),uz=v("inUz"),topic=v("inTopic")||K;
+ if(!en||!uz)return toast("So‘z va tarjimani kiriting!");
+ const many=S.words.filter(w=>w.topic.toLowerCase()===topic.toLowerCase()).length>=10;
+ S.words.unshift({id:S.nextId++,en,uz,topic,context:v("inCtx")||`I use the word ${en} in my daily life.`,nuance:v("inNuance"),addedDay:S.virtualDay,intervalStep:0,lastReviewedDay:-1});
+ ["inEn","inUz","inCtx","inNuance"].forEach(i=>$(i).value="");save();renderAll();
+ toast(many?"Qo‘shildi. Bu mavzuda 10 tadan oshdi, yangi mavzu oching.":`"${en}" qo‘shildi!`);
+}
+function delWord(id){S.words=S.words.filter(w=>w.id!==id);targets=targets.filter(x=>x!==id);save();renderAll()}
+
+const startDue=()=>{switchTab("practice");const d=due().slice(0,10);d.length?launch(d):toast("Bugun takrorlanadigan so‘z yo‘q.")};
+function startSelected(){
+ const v=$("pTopic").value,pool=v==="__due__"?due().slice(0,10):v==="__all__"?shuffle(S.words).slice(0,5):S.words.filter(w=>w.topic===v).slice(0,10);
+ pool.length?launch(pool):toast("So‘z topilmadi.");
+}
+function launch(words){clearInterval(recall);P={words,stage:1,queue:words.map(w=>w.id),i:0};step()}
+const cur=()=>byId(P.queue[P.i]);
+function advance(ms){const s=P,at=s.i;setTimeout(()=>{if(P===s&&s.i===at){s.i++;step()}},ms)}
+const mask=(s,word)=>{const r=new RegExp("\\b"+rxEsc(word)+"\\w*","i");return r.test(s)?esc(s.replace(r,"________")):esc(s)+" (________)"};
+function pills(){$("pills").innerHTML=["UZ → EN","EN → UZ","Test","Kontekst","Yozish"].map((n,i)=>`<span class="pill ${P&&P.stage===i+1?"active":P&&P.stage>i+1?"ok":""}">${i+1}. ${n}</span>`).join("")}
+function step(){
+ clearInterval(recall);pills();const a=$("area");
+ if(P.i>=P.queue.length){
+  if(P.stage<5){P.stage++;P.queue=P.words.map(w=>w.id);P.i=0;return step()}
+  let n=0;
+  P.words.forEach(p=>{const w=byId(p.id);if(w&&isDue(w)){w.intervalStep++;w.lastReviewedDay=S.virtualDay;n++}});
+  save();renderAll();
+  a.innerHTML=`<h2>🎉 5 ta bosqich yakunlandi!</h2><p>${n?`${n} ta so‘z keyingi bosqichga o‘tdi.`:"Muddati kelgan so‘z yo‘q edi, jadval o‘zgarmadi."}</p><button class="pri" onclick="toChat()">Suhbatxonada ishlatish</button>`;
+  return;
+ }
+ const w=cur();if(!w){P.i++;return step()}
+ const head=`<div class="muted">Bosqich ${P.stage}/5, so‘z ${P.i+1}/${P.queue.length}</div>`;
+ if(P.stage<3){
+  a.innerHTML=head+`<span class="badge warn" id="recall"></span><div class="big">${esc(P.stage===1?w.uz:w.en)}</div>${P.stage===2?`<button onclick="say(${w.id})">🔊</button>`:""}<div id="reveal"><button class="pri" onclick="reveal()">Javobni ko‘rish</button></div>`;
+  let left=10;const tick=()=>{$("recall").textContent=left>0?`⏳ ${left--} soniya`:"💡 Javobni ko‘ring";};tick();recall=setInterval(tick,1000);
+ }else if(P.stage<5){
+  const opts=shuffle([w,...shuffle(S.words.filter(x=>x.id!==w.id)).slice(0,3)]);
+  a.innerHTML=head+(P.stage===3?`<div class="big">${esc(w.uz)}</div>`:`<div class="big">“${mask(w.context,w.en)}”</div><p>Ma’nosi: ${esc(w.uz)}</p>`)+`<div class="grid">${opts.map(o=>`<button onclick="choose(this,${o.id===w.id})">${esc(o.en)}</button>`).join("")}</div><p id="fb"></p>`;
+ }else{
+  a.innerHTML=head+`<div class="big">${esc(w.uz)}</div><p class="muted">“${mask(w.context,w.en)}”</p><div class="row"><input id="typeInput" autocomplete="off" autocapitalize="off" placeholder="Inglizcha so‘z..." onkeydown="if(event.key==='Enter')checkTyped()"><button class="pri" onclick="checkTyped()">Tekshirish</button><button onclick="$('fb').textContent='Birinchi harf: '+cur().en[0]+' ('+cur().en.length+' belgi)'">Maslahat</button></div><p id="fb"></p>`;
+  $("typeInput").focus();
+ }
+}
+function reveal(){
+ clearInterval(recall);const w=cur();speak(w.en);
+ $("reveal").innerHTML=`<div class="box"><div class="big">${esc(P.stage===1?w.en:w.uz)}</div><i>“${esc(w.context)}”</i><p class="muted">${esc(w.nuance)}</p></div><div class="row"><button class="bad" onclick="mark(false)">Qiynaldim</button><button class="ok" onclick="mark(true)">Bildim ✓</button></div>`;
+}
+function mark(ok){if(!ok)P.queue.push(P.queue[P.i]);P.i++;step()}
+function choose(btn,ok){
+ const w=cur();$("area").querySelectorAll(".grid button").forEach(b=>b.disabled=true);
+ btn.className=ok?"ok":"bad";speak(P.stage===3?w.en:w.context);
+ $("fb").textContent=ok?"To‘g‘ri!":"To‘g‘ri javob: "+w.en;
+ if(!ok)P.queue.push(w.id);advance(1300);
+}
+function checkTyped(){
+ const input=$("typeInput"),val=input.value.trim().toLowerCase();
+ if(!val||input.disabled)return;
+ input.disabled=true;
+ const w=cur(),ok=val===w.en.trim().toLowerCase();
+ $("fb").textContent=ok?"✅ To‘g‘ri!":"❌ To‘g‘ri yozilishi: "+w.en;
+ if(ok)speak(w.en);else P.queue.push(w.id);
+ advance(ok?850:1500);
+}
+function toChat(){targets=P.words.slice(0,5).map(w=>w.id);switchTab("chat");greet()}
+
+function newChatWords(){targets=shuffle(S.words).slice(0,5).map(w=>w.id);greet()}
+function renderChips(){
+ $("chips").innerHTML=chosen().map(w=>`<button class="chip ${used.has(w.id)?"ok":""}" onclick="say(${w.id})">${used.has(w.id)?"✓":"🔊"} ${esc(w.en)} (${esc(w.uz)})</button>`).join("");
+ $("score").textContent=`Ishlatildi: ${chosen().filter(w=>used.has(w.id)).length} / ${chosen().length}`;
+}
+function msg(who,text){const d=document.createElement("div");d.className="msg "+who;d.textContent=text;$("chatBox").appendChild(d);$("chatBox").scrollTop=1e6}
+function greet(){
+ used=new Set();renderChips();$("chatBox").innerHTML="";const w=chosen()[0];
+ msg("bot",`Salom! I am your speaking buddy. Today's topic: "${$("chatTopic").value}".`+(w?`\nTry to use "${w.en}" (${w.uz}).`:""));
+}
+function sendChat(){
+ const text=$("chatInput").value.trim();if(!text)return;$("chatInput").value="";msg("user",text);
+ const low=text.toLowerCase(),t=chosen();
+ if(/(^|\s)(nima|qanday|tarjima|degani|edi|bilmayman|qaysi|inglizcha)(?![a-z])/.test(low)){
+  const m=S.words.find(w=>w.uz.toLowerCase().split(/[,;\s]+/).some(p=>p.length>=3&&low.includes(p)));
+  if(m){msg("bot",`"${m.uz}" inglizchada "${m.en}".\nMisol: ${m.context}`);speak(m.en)}
+  else msg("bot","Bu so‘zni lug‘atdan topolmadim. Uni “Lug‘atim” bo‘limida qo‘shing.");
+  return;
+ }
+ const now=t.filter(w=>!used.has(w.id)&&new RegExp("\\b"+rxEsc(w.en),"i").test(low));
+ now.forEach(w=>used.add(w.id));renderChips();
+ const left=t.filter(w=>!used.has(w.id));
+ if(!left.length)msg("bot","Awesome! You used all the target words! 🎉");
+ else msg("bot",(now.length?`Great job using ${now.map(w=>w.en).join(", ")}!`:"Good try!")+` Now use "${left[0].en}" (${left[0].uz}).\nHint: ${left[0].context}`);
+}
+function copyPrompt(){
+ const p=`Sen mening ingliz tili bo‘yicha suhbatdoshim (Mr. Vasi uslubida) bo‘lasan.\nMavzu: ${$("chatTopic").value}.\nDarajam: Boshlang‘ich.\nQoidalar:\n1. Tabiiy, qisqa inglizcha gaplarda suhbatlash.\n2. Shu so‘zlarni ishlatishimga yordam ber:\n${chosen().map(w=>`- ${w.en} (${w.uz})`).join("\n")}\n3. O‘zbekcha so‘rasam, inglizchasini o‘rgat.\n4. Xatolarimni yumshoq tuzat. Bitta qisqa savol bilan boshla.`;
+ const manual=()=>{const b=$("promptBox");b.hidden=false;b.value=p;b.select();toast("Matnni belgilab nusxalang.")};
+ navigator.clipboard?navigator.clipboard.writeText(p).then(()=>toast("Prompt nusxalandi!"),manual):manual();
+}
+
+function renderLive(){
+ clearInterval(liveT);$("qEn").textContent=LIVE[li][0];$("qUz").textContent=LIVE[li][1];
+ $("sample").textContent="Namuna: "+LIVE[li][2];$("sample").hidden=true;$("liveAnswer").value="";$("liveBadge").textContent="Tayyor: 15 sek";
+}
+function countdown(){
+ clearInterval(liveT);speak(LIVE[li][0]);let left=15;$("liveBadge").textContent=`⏳ ${left} sek`;
+ liveT=setInterval(()=>{if(--left>0)$("liveBadge").textContent=`⏳ ${left} sek`;else{clearInterval(liveT);$("liveBadge").textContent="✅ Vaqt tugadi!";$("sample").hidden=false}},1000);
+}
+const pod=()=>PODS[$("podSelect").value];
+function renderPod(){$("pod").innerHTML=pod().map((l,i)=>`<div class="box" id="line${i}" onclick="playLine(${i})">🔊 ${esc(l[0])}${showUz?`<div class="muted">${esc(l[1])}</div>`:""}</div>`).join("")}
+function playLine(i,next){
+ stopSpeech();const el=$("line"+i);if(!el)return;el.classList.add("speaking");
+ speak(pod()[i][0],+$("podSpeed").value,()=>{el.classList.remove("speaking");if(next&&i+1<pod().length)playLine(i+1,true)});
+}
+function playFullPodcast(){playLine(0,true)}
+
+newChatWords();renderAll();renderLive();renderPod();pills();
+</script>
+</body>
+</html>
